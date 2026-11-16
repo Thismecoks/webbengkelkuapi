@@ -47,18 +47,18 @@
             <!-- Auth Quick Helper -->
             <div class="bg-dark-bg/80 border border-dark-border rounded-xl p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div class="flex-1 w-full">
-                    <label class="block text-xs font-semibold text-gray-400 mb-1">Bearer Token Aktif (Sanctum Auth)</label>
-                    <input type="text" id="api-token-input" placeholder="Masukkan token atau klik tombol login demo di samping..." class="w-full bg-dark-card border border-dark-border rounded-lg px-3 py-2 text-xs font-mono text-gray-200 focus:outline-none focus:border-brand-500">
+                    <label class="block text-xs font-semibold text-gray-400 mb-1">Bearer Token Otorisasi (Sanctum Auth)</label>
+                    <input type="text" id="api-token-input" placeholder="Masukkan Bearer token atau klik Authorize untuk menguji..." class="w-full bg-dark-card border border-dark-border rounded-lg px-3 py-2 text-xs font-mono text-gray-200 focus:outline-none focus:border-brand-500">
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <button onclick="quickLoginDemo('admin')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-brand-500/20 text-brand-400 border border-brand-500/30 hover:bg-brand-500 hover:text-white transition-all flex items-center gap-1.5">
-                        <i class="fa-solid fa-user-shield"></i> Login Admin
+                        <i class="fa-solid fa-lock"></i> Authorize Admin
                     </button>
                     <button onclick="quickLoginDemo('customer')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-blue-500/20 text-blue-400 border border-blue-500/30 hover:bg-blue-500 hover:text-white transition-all flex items-center gap-1.5">
-                        <i class="fa-solid fa-user"></i> Login Customer
+                        <i class="fa-solid fa-key"></i> Authorize Customer
                     </button>
                     <button onclick="clearToken()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-dark-card text-gray-400 hover:text-white border border-dark-border transition-all">
-                        Reset
+                        Reset Token
                     </button>
                 </div>
             </div>

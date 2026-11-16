@@ -285,11 +285,13 @@
         </div>
 
         <div class="pt-6 border-t border-dark-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div>&copy; 2026 BengkelKu. Dibuat dengan sistem Laravel Herd & REST API.</div>
+            <div>&copy; 2026 PT BengkelKu Mandiri Indonesia. Hak Cipta Dilindungi Undang-Undang.</div>
             <div class="flex items-center gap-4">
-                <a href="/docs" class="text-brand-500 hover:underline font-semibold">REST API Explorer</a>
+                <a href="/docs" class="text-gray-400 hover:text-brand-500 transition-colors">Dokumentasi API</a>
                 <span class="text-gray-600">·</span>
-                <span class="text-gray-400">Herd: webbengkelkuapi.test</span>
+                <a href="javascript:void(0)" onclick="openAuthModal('login')" class="text-gray-400 hover:text-brand-500 transition-colors">Portal Staf / Admin</a>
+                <span class="text-gray-600">·</span>
+                <span class="text-gray-500">v1.0 Production</span>
             </div>
         </div>
     </div>
@@ -588,46 +590,71 @@
 
 <!-- Auth Modal (Login & Register) -->
 <div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-    <div class="relative w-full max-w-md rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8">
-        <button onclick="closeAuthModal()" class="absolute right-5 top-5 w-8 h-8 rounded-lg bg-dark-card2 text-gray-400 hover:text-white flex items-center justify-center">
+    <div class="relative w-full max-w-md rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 animate-fade-in">
+        <button onclick="closeAuthModal()" class="absolute right-5 top-5 w-8 h-8 rounded-lg bg-dark-card2 text-gray-400 hover:text-white flex items-center justify-center transition-colors">
             <i class="fa-solid fa-xmark"></i>
         </button>
 
+        <!-- Modal Header -->
+        <div class="text-center mb-6">
+            <div class="w-12 h-12 rounded-2xl gradient-brand flex items-center justify-center text-white mx-auto mb-3 shadow-lg shadow-brand-500/25">
+                <i class="fa-solid fa-user-lock text-xl"></i>
+            </div>
+            <h3 class="font-heading font-extrabold text-xl text-white">Akun Pelanggan BengkelKu</h3>
+            <p class="text-xs text-gray-400 mt-1">Masuk untuk melihat riwayat servis, transaksi, dan poin loyalitas</p>
+        </div>
+
         <div class="flex items-center gap-2 mb-6 border-b border-dark-border pb-3">
             <button id="tab-btn-login" onclick="switchAuthTab('login')" class="flex-1 py-2 font-heading font-bold text-sm text-brand-500 border-b-2 border-brand-500 transition-colors">
-                Masuk (Login)
+                Masuk
             </button>
             <button id="tab-btn-register" onclick="switchAuthTab('register')" class="flex-1 py-2 font-heading font-bold text-sm text-gray-400 border-b-2 border-transparent hover:text-gray-200 transition-colors">
-                Daftar Akun
+                Daftar Baru
             </button>
         </div>
 
         <!-- Login Form -->
         <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
             <div>
-                <label class="block text-xs font-semibold text-gray-300 mb-1.5">Email</label>
-                <input type="email" id="login-email" required placeholder="nama@email.com" class="w-full bg-dark-bg border border-dark-border rounded-xl px-3.5 py-2.5 text-sm text-gray-200 focus:outline-none focus:border-brand-500">
+                <label class="block text-xs font-semibold text-gray-300 mb-1.5">Alamat Email</label>
+                <div class="relative">
+                    <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                    <input type="email" id="login-email" required placeholder="nama@email.com" class="w-full bg-dark-bg border border-dark-border rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-500 transition-colors">
+                </div>
             </div>
             <div>
-                <label class="block text-xs font-semibold text-gray-300 mb-1.5">Kata Sandi</label>
-                <input type="password" id="login-password" required placeholder="Minimal 6 karakter" class="w-full bg-dark-bg border border-dark-border rounded-xl px-3.5 py-2.5 text-sm text-gray-200 focus:outline-none focus:border-brand-500">
-            </div>
-
-            <button type="submit" id="login-submit-btn" class="w-full py-3.5 rounded-xl font-heading font-bold text-sm gradient-brand text-white shadow-xl shadow-brand-500/25 hover:opacity-95 transition-all">
-                Masuk Sekarang
-            </button>
-
-            <!-- Quick Demo Login Buttons -->
-            <div class="pt-3 border-t border-dark-border text-center">
-                <span class="text-[11px] text-gray-500 uppercase tracking-wider font-semibold block mb-2">Akun Demo Cepat</span>
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="fillAndLogin('budi@gmail.com', 'password')" class="px-2.5 py-2 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/30 text-xs font-semibold hover:bg-blue-500 hover:text-white transition-all">
-                        <i class="fa-solid fa-user mr-1"></i> Pelanggan (Budi)
-                    </button>
-                    <button type="button" onclick="fillAndLogin('admin@bengkelku.com', 'admin123')" class="px-2.5 py-2 rounded-lg bg-brand-500/10 text-brand-400 border border-brand-500/30 text-xs font-semibold hover:bg-brand-500 hover:text-white transition-all">
-                        <i class="fa-solid fa-user-shield mr-1"></i> Admin Bengkel
+                <div class="flex items-center justify-between mb-1.5">
+                    <label class="block text-xs font-semibold text-gray-300">Kata Sandi</label>
+                    <a href="javascript:void(0)" onclick="showToast('Silakan hubungi WhatsApp Layanan Pelanggan di +62 812-3456-7890 untuk bantuan reset kata sandi.', 'info')" class="text-[11px] text-brand-500 hover:underline font-medium">Lupa sandi?</a>
+                </div>
+                <div class="relative">
+                    <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full bg-dark-bg border border-dark-border rounded-xl pl-9 pr-10 py-2.5 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-500 transition-colors">
+                    <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300" title="Tampilkan sandi">
+                        <i class="fa-regular fa-eye text-xs"></i>
                     </button>
                 </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-gray-400 pt-1">
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                    <input type="checkbox" id="remember-me" checked class="rounded border-dark-border text-brand-500 focus:ring-0 bg-dark-bg">
+                    <span>Ingat Saya</span>
+                </label>
+                <span class="text-[11px] text-gray-500 flex items-center gap-1"><i class="fa-solid fa-shield-halved text-emerald-400"></i> Terenkripsi SSL</span>
+            </div>
+
+            <button type="submit" id="login-submit-btn" class="w-full py-3.5 rounded-xl font-heading font-bold text-sm gradient-brand text-white shadow-xl shadow-brand-500/25 hover:opacity-95 transition-all mt-2">
+                Masuk ke Akun
+            </button>
+
+            <div class="text-center pt-2">
+                <p class="text-xs text-gray-400">
+                    Belum memiliki akun? 
+                    <button type="button" onclick="switchAuthTab('register')" class="text-brand-500 hover:underline font-bold ml-1">
+                        Daftar sekarang
+                    </button>
+                </p>
             </div>
         </form>
 
@@ -635,24 +662,48 @@
         <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-4">
             <div>
                 <label class="block text-xs font-semibold text-gray-300 mb-1.5">Nama Lengkap</label>
-                <input type="text" id="reg-name" required placeholder="Budi Santoso" class="w-full bg-dark-bg border border-dark-border rounded-xl px-3.5 py-2.5 text-sm text-gray-200 focus:outline-none focus:border-brand-500">
+                <div class="relative">
+                    <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                    <input type="text" id="reg-name" required placeholder="Nama lengkap Anda" class="w-full bg-dark-bg border border-dark-border rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-500">
+                </div>
             </div>
             <div>
                 <label class="block text-xs font-semibold text-gray-300 mb-1.5">Alamat Email</label>
-                <input type="email" id="reg-email" required placeholder="nama@email.com" class="w-full bg-dark-bg border border-dark-border rounded-xl px-3.5 py-2.5 text-sm text-gray-200 focus:outline-none focus:border-brand-500">
+                <div class="relative">
+                    <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                    <input type="email" id="reg-email" required placeholder="nama@email.com" class="w-full bg-dark-bg border border-dark-border rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-500">
+                </div>
             </div>
             <div>
                 <label class="block text-xs font-semibold text-gray-300 mb-1.5">Nomor Handphone (WhatsApp)</label>
-                <input type="tel" id="reg-phone" required placeholder="081234567890" class="w-full bg-dark-bg border border-dark-border rounded-xl px-3.5 py-2.5 text-sm text-gray-200 focus:outline-none focus:border-brand-500">
+                <div class="relative">
+                    <i class="fa-solid fa-phone absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                    <input type="tel" id="reg-phone" required placeholder="081234567890" class="w-full bg-dark-bg border border-dark-border rounded-xl pl-9 pr-3.5 py-2.5 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-500">
+                </div>
             </div>
             <div>
                 <label class="block text-xs font-semibold text-gray-300 mb-1.5">Kata Sandi</label>
-                <input type="password" id="reg-password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full bg-dark-bg border border-dark-border rounded-xl px-3.5 py-2.5 text-sm text-gray-200 focus:outline-none focus:border-brand-500">
+                <div class="relative">
+                    <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
+                    <input type="password" id="reg-password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full bg-dark-bg border border-dark-border rounded-xl pl-9 pr-10 py-2.5 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-brand-500">
+                    <button type="button" onclick="togglePasswordVisibility('reg-password', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300" title="Tampilkan sandi">
+                        <i class="fa-regular fa-eye text-xs"></i>
+                    </button>
+                </div>
             </div>
 
-            <button type="submit" id="reg-submit-btn" class="w-full py-3.5 rounded-xl font-heading font-bold text-sm gradient-brand text-white shadow-xl shadow-brand-500/25 hover:opacity-95 transition-all">
-                Daftar & Dapatkan 100 Poin
+            <button type="submit" id="reg-submit-btn" class="w-full py-3.5 rounded-xl font-heading font-bold text-sm gradient-brand text-white shadow-xl shadow-brand-500/25 hover:opacity-95 transition-all mt-2">
+                Daftar & Dapatkan 100 Poin Loyalitas
             </button>
+
+            <div class="text-center pt-2">
+                <p class="text-xs text-gray-400">
+                    Sudah memiliki akun? 
+                    <button type="button" onclick="switchAuthTab('login')" class="text-brand-500 hover:underline font-bold ml-1">
+                        Masuk sekarang
+                    </button>
+                </p>
+            </div>
         </form>
     </div>
 </div>
@@ -2406,14 +2457,19 @@
             showToast('Kesalahan koneksi saat login.', 'error');
         } finally {
             btn.disabled = false;
-            btn.innerHTML = 'Masuk Sekarang';
+            btn.innerHTML = 'Masuk ke Akun';
         }
     }
 
-    async function fillAndLogin(email, password) {
-        document.getElementById('login-email').value = email;
-        document.getElementById('login-password').value = password;
-        document.getElementById('login-form').dispatchEvent(new Event('submit'));
+    function togglePasswordVisibility(inputId, btn) {
+        const input = document.getElementById(inputId);
+        if (!input) return;
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        const icon = btn.querySelector('i');
+        if (icon) {
+            icon.className = isPassword ? 'fa-regular fa-eye-slash text-xs' : 'fa-regular fa-eye text-xs';
+        }
     }
 
     async function handleRegisterSubmit(e) {
