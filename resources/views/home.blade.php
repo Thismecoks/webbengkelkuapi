@@ -359,15 +359,15 @@
 </div>
 
 <!-- Product Detail Modal -->
-<div id="product-detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-    <div class="relative w-full max-w-3xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl overflow-hidden my-8" id="product-detail-content">
+<div id="product-detail-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md p-4 sm:p-6 flex justify-center items-start">
+    <div class="relative w-full max-w-3xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl overflow-hidden my-4 sm:my-8" id="product-detail-content">
         <!-- Rendered via JS -->
     </div>
 </div>
 
 <!-- Service Booking Wizard Modal -->
-<div id="booking-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-    <div class="relative w-full max-w-xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-8">
+<div id="booking-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md p-4 sm:p-6 flex justify-center items-start">
+    <div class="relative w-full max-w-xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-4 sm:my-8">
         <div class="flex items-center justify-between pb-4 border-b border-dark-border mb-6">
             <div class="flex items-center gap-2.5">
                 <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center">
@@ -435,8 +435,8 @@
 </div>
 
 <!-- Checkout Modal -->
-<div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-    <div class="relative w-full max-w-2xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-8">
+<div id="checkout-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md p-4 sm:p-6 flex justify-center items-start">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-4 sm:my-8">
         <div class="flex items-center justify-between pb-4 border-b border-dark-border mb-6">
             <div class="flex items-center gap-2.5">
                 <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center">
@@ -565,8 +565,8 @@
 </div>
 
 <!-- Wishlist Modal -->
-<div id="wishlist-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-    <div class="relative w-full max-w-2xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-8">
+<div id="wishlist-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/80 backdrop-blur-md p-4 sm:p-6 flex justify-center items-start">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-4 sm:my-8">
         <div class="flex items-center justify-between pb-4 border-b border-dark-border mb-6">
             <div class="flex items-center gap-2.5">
                 <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-500 flex items-center justify-center">
@@ -589,8 +589,8 @@
 </div>
 
 <!-- Auth Modal (Login & Register) -->
-<div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-    <div class="relative w-full max-w-md rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 animate-fade-in">
+<div id="auth-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md p-4 flex justify-center items-start sm:items-center">
+    <div class="relative w-full max-w-md rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-auto sm:my-8 animate-fade-in">
         <button onclick="closeAuthModal()" class="absolute right-5 top-5 w-8 h-8 rounded-lg bg-dark-card2 text-gray-400 hover:text-white flex items-center justify-center transition-colors">
             <i class="fa-solid fa-xmark"></i>
         </button>
@@ -709,8 +709,8 @@
 </div>
 
 <!-- Customer Portal Modal (Akun Saya: Orders, Bookings, Addresses, Profile) -->
-<div id="user-portal-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-    <div class="relative w-full max-w-4xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-8 flex flex-col min-h-[600px]">
+<div id="user-portal-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md p-4 sm:p-6 flex justify-center items-start">
+    <div class="relative w-full max-w-4xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-4 sm:my-8 flex flex-col">
         <!-- Portal Header -->
         <div class="flex items-center justify-between pb-6 border-b border-dark-border">
             <div class="flex items-center gap-3">
@@ -825,8 +825,8 @@
 </div>
 
 <!-- Admin Panel Modal (Full-fledged workshop management) -->
-<div id="admin-panel-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md overflow-y-auto">
-    <div class="relative w-full max-w-6xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-6 flex flex-col min-h-[750px]">
+<div id="admin-panel-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/90 backdrop-blur-md p-3 sm:p-6 flex justify-center items-start">
+    <div class="relative w-full max-w-6xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-4 sm:my-8 flex flex-col">
         <!-- Admin Header -->
         <div class="flex items-center justify-between pb-6 border-b border-dark-border">
             <div class="flex items-center gap-3">
@@ -1049,8 +1049,8 @@
 </div>
 
 <!-- Add Product Modal (Admin) -->
-<div id="admin-add-product-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-    <div class="relative w-full max-w-xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-8">
+<div id="admin-add-product-modal" class="hidden fixed inset-0 z-[60] overflow-y-auto bg-black/85 backdrop-blur-md p-4 flex justify-center items-start">
+    <div class="relative w-full max-w-xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-4 sm:my-8">
         <div class="flex items-center justify-between pb-4 border-b border-dark-border mb-6">
             <h3 class="font-heading font-extrabold text-lg text-white">Tambah Produk Baru</h3>
             <button onclick="closeAddProductModal()" class="w-8 h-8 rounded-lg bg-dark-card2 text-gray-400 hover:text-white flex items-center justify-center">
@@ -1121,8 +1121,8 @@
 </div>
 
 <!-- Add Service Modal (Admin) -->
-<div id="admin-add-service-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-    <div class="relative w-full max-w-xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-8">
+<div id="admin-add-service-modal" class="hidden fixed inset-0 z-[60] overflow-y-auto bg-black/85 backdrop-blur-md p-4 flex justify-center items-start">
+    <div class="relative w-full max-w-xl rounded-3xl bg-dark-card border border-dark-border shadow-2xl p-6 sm:p-8 my-4 sm:my-8">
         <div class="flex items-center justify-between pb-4 border-b border-dark-border mb-6">
             <h3 class="font-heading font-extrabold text-lg text-white">Tambah Layanan Servis Baru</h3>
             <button onclick="closeAddServiceModal()" class="w-8 h-8 rounded-lg bg-dark-card2 text-gray-400 hover:text-white flex items-center justify-center">
