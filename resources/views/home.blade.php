@@ -5,11 +5,11 @@
 @section('content')
 <!-- Header Navbar (Nordic Warmth Top App Bar) -->
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-nordic-stroke">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
         <!-- Left: Hamburger Menu + Brand -->
-        <div class="flex items-center gap-3 relative" id="quick-nav-container">
-            <button type="button" onclick="toggleQuickNavMenu(event)" class="w-9 h-9 rounded-lg hover:bg-nordic-soft text-nordic-onyx flex items-center justify-center transition-colors" aria-label="Menu Navigasi">
-                <i class="fa-solid fa-bars text-base"></i>
+        <div class="flex items-center gap-2 sm:gap-3 relative shrink-0" id="quick-nav-container">
+            <button type="button" onclick="toggleQuickNavMenu(event)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg hover:bg-nordic-soft text-nordic-onyx flex items-center justify-center transition-colors" aria-label="Menu Navigasi">
+                <i class="fa-solid fa-bars text-sm sm:text-base"></i>
             </button>
 
             <!-- Quick Nav Dropdown -->
@@ -39,34 +39,34 @@
         </div>
 
         <!-- Center: Spaced Minimalist Wordmark -->
-        <a href="/" class="flex flex-col items-center justify-center group select-none">
-            <span class="font-heading font-bold text-[14px] tracking-[0.22em] text-nordic-onyx uppercase leading-none">B E N G K E L K U</span>
-            <span class="text-[9px] font-medium tracking-[0.26em] text-nordic-ash uppercase mt-1 leading-none">OTOMOTIF &amp; SERVIS</span>
+        <a href="/" class="flex flex-col items-center justify-center group select-none min-w-0 shrink-0">
+            <span class="font-heading font-bold text-[12px] sm:text-[14px] tracking-[0.14em] sm:tracking-[0.26em] text-nordic-onyx uppercase leading-none whitespace-nowrap">BENGKELKU</span>
+            <span class="text-[7.5px] sm:text-[9px] font-medium tracking-[0.12em] sm:tracking-[0.26em] text-nordic-ash uppercase mt-0.5 sm:mt-1 leading-none whitespace-nowrap">OTOMOTIF &amp; SERVIS</span>
         </a>
 
         <!-- Right: Utility Actions -->
-        <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
             <a href="/docs" class="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-nordic-soft hover:bg-nordic-stroke text-nordic-onyx transition-colors">
                 <i class="fa-solid fa-code text-nordic-terracotta"></i>
                 <span>API Docs</span>
             </a>
 
             <!-- Wishlist Button -->
-            <button onclick="openWishlistModal()" class="relative w-9 h-9 rounded-lg hover:bg-nordic-soft text-nordic-onyx hover:text-nordic-terracotta transition-colors flex items-center justify-center" title="Wishlist">
-                <i class="fa-regular fa-heart text-[18px]"></i>
+            <button onclick="openWishlistModal()" class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg hover:bg-nordic-soft text-nordic-onyx hover:text-nordic-terracotta transition-colors flex items-center justify-center" title="Wishlist">
+                <i class="fa-regular fa-heart text-[16px] sm:text-[18px]"></i>
                 <span id="wishlist-badge" class="hidden absolute top-0.5 right-0.5 min-w-[14px] h-[14px] px-1 rounded-full bg-nordic-terracotta text-white text-[9px] font-bold flex items-center justify-center">0</span>
             </button>
 
             <!-- Cart Button -->
-            <button onclick="openCartDrawer()" class="relative w-9 h-9 rounded-lg hover:bg-nordic-soft text-nordic-onyx hover:text-nordic-terracotta transition-colors flex items-center justify-center" title="Keranjang">
-                <i class="fa-solid fa-bag-shopping text-[18px]"></i>
+            <button onclick="openCartDrawer()" class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg hover:bg-nordic-soft text-nordic-onyx hover:text-nordic-terracotta transition-colors flex items-center justify-center" title="Keranjang">
+                <i class="fa-solid fa-bag-shopping text-[16px] sm:text-[18px]"></i>
                 <span id="cart-badge" class="hidden absolute top-0.5 right-0.5 min-w-[14px] h-[14px] px-1 rounded-full bg-nordic-terracotta text-white text-[9px] font-bold flex items-center justify-center shadow-sm">0</span>
             </button>
 
             <!-- Notifications Dropdown -->
             <div class="relative" id="notif-nav-container">
-                <button onclick="toggleNotifications()" class="relative w-9 h-9 rounded-lg hover:bg-nordic-soft text-nordic-onyx hover:text-nordic-terracotta transition-colors flex items-center justify-center" title="Notifikasi">
-                    <i class="fa-regular fa-bell text-[18px]"></i>
+                <button onclick="toggleNotifications()" class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-lg hover:bg-nordic-soft text-nordic-onyx hover:text-nordic-terracotta transition-colors flex items-center justify-center" title="Notifikasi">
+                    <i class="fa-regular fa-bell text-[16px] sm:text-[18px]"></i>
                     <span id="notif-badge" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-nordic-terracotta"></span>
                 </button>
 
@@ -702,13 +702,32 @@
             <p class="text-xs text-nordic-ash mt-1">Masuk untuk melihat riwayat servis, transaksi, dan poin loyalitas</p>
         </div>
 
-        <div class="flex items-center gap-4 mb-6 border-b border-nordic-stroke">
+        <div class="flex items-center gap-4 mb-5 border-b border-nordic-stroke">
             <button id="tab-btn-login" onclick="switchAuthTab('login')" class="flex-1 pb-2.5 font-heading font-bold text-sm text-nordic-onyx border-b-2 border-nordic-terracotta transition-colors">
                 Masuk
             </button>
             <button id="tab-btn-register" onclick="switchAuthTab('register')" class="flex-1 pb-2.5 font-heading font-bold text-sm text-nordic-ash border-b-2 border-transparent hover:text-nordic-onyx transition-colors">
                 Daftar Baru
             </button>
+        </div>
+
+        <!-- Google OAuth Sign-In / Sign-Up -->
+        <div class="mb-5">
+            <a href="{{ route('auth.google.redirect') }}" class="w-full py-2.5 px-4 rounded-xl border border-nordic-stroke bg-white hover:bg-nordic-soft text-nordic-onyx font-heading font-semibold text-sm transition-colors flex items-center justify-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                </svg>
+                <span>Lanjutkan dengan Google</span>
+            </a>
+
+            <div class="relative flex items-center justify-center my-4">
+                <div class="border-t border-nordic-stroke w-full"></div>
+                <span class="bg-white px-3 text-[11px] font-medium text-nordic-ash whitespace-nowrap">atau dengan email</span>
+                <div class="border-t border-nordic-stroke w-full"></div>
+            </div>
         </div>
 
         <!-- Login Form -->
@@ -1452,6 +1471,23 @@
 
     // Initialize App on DOM Ready
     document.addEventListener('DOMContentLoaded', async () => {
+        const googleAuthPayload = @json(session('google_auth_payload'));
+        const googleAuthError = @json(session('google_auth_error'));
+
+        if (googleAuthError) {
+            showToast(googleAuthError, 'error');
+        } else if (googleAuthPayload && googleAuthPayload.token && googleAuthPayload.user) {
+            state.user = googleAuthPayload.user;
+            state.token = googleAuthPayload.token;
+            if (Array.isArray(state.user.wishlists)) {
+                state.wishlistIds = new Set(state.user.wishlists.map(w => w.product_id));
+                localStorage.setItem('bengkelku_wishlist', JSON.stringify([...state.wishlistIds]));
+            }
+            localStorage.setItem('bengkelku_user', JSON.stringify(state.user));
+            localStorage.setItem('bengkelku_token', state.token);
+            showToast(googleAuthPayload.message || 'Login dengan Google berhasil.', 'success');
+        }
+
         setupSearchInput();
         renderUserNav();
         updateCartBadge();
@@ -3206,7 +3242,7 @@
         } else {
             adminBtn.classList.add('hidden');
             container.innerHTML = `
-                <button onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-nordic-terracotta hover:bg-brand-600 text-white transition-all flex items-center gap-1.5">
+                <button onclick="openAuthModal('login')" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-bold bg-nordic-terracotta hover:bg-brand-600 text-white transition-all flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
                     <i class="fa-regular fa-user"></i>
                     <span>Masuk</span>
                 </button>
