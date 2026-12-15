@@ -334,7 +334,7 @@
             <div>
                 <h4 class="font-heading font-bold text-nordic-onyx text-sm mb-3">Bengkel Pusat</h4>
                 <p class="text-xs text-nordic-ash leading-relaxed mb-3">
-                    Jl. Jenderal Sudirman No. 88, Menteng, Jakarta Pusat, DKI Jakarta 10310
+                    Jl. Sejati No. 76, Polonia, Kota Medan 15777
                 </p>
                 <div class="text-xs space-y-1 text-nordic-onyx">
                     <div><i class="fa-solid fa-phone text-nordic-terracotta mr-2"></i> +62 812-3456-7890</div>
