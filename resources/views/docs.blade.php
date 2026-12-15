@@ -3,6 +3,7 @@
 @section('title', 'Dokumentasi REST API - BengkelKu')
 
 @section('content')
+<div class="bg-dark-bg text-gray-100 min-h-screen">
 <!-- Navigation Bar -->
 <header class="sticky top-0 z-50 bg-dark-bg/90 backdrop-blur-md border-b border-dark-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -109,6 +110,7 @@
     <div class="space-y-6" id="api-endpoints-container">
         <!-- Rendered via JS below -->
     </div>
+</div>
 </div>
 
 @push('scripts')
@@ -277,6 +279,13 @@
                     auth: false
                 },
                 {
+                    title: 'Cek Ketersediaan Jam & Pit Servis',
+                    desc: 'Mengecek slot jam yang tersedia, sudah terbooking, penuh, atau di luar jam operasional per tanggal & layanan.',
+                    method: 'GET',
+                    path: '/api/services/availability?service_id=1',
+                    auth: false
+                },
+                {
                     title: 'Detail Layanan Servis',
                     desc: 'Rincian paket servis tertentu beserta poin-poin pengerjaan.',
                     method: 'GET',
@@ -313,6 +322,13 @@
                     body: {
                         status: 'Dikonfirmasi'
                     }
+                },
+                {
+                    title: 'Batalkan Booking Servis',
+                    desc: 'Pelanggan atau admin membatalkan booking yang masih menunggu/dikonfirmasi agar slot pit tersedia lagi.',
+                    method: 'PATCH',
+                    path: '/api/bookings/1/cancel',
+                    auth: true
                 }
             ]
         },
@@ -465,7 +481,17 @@
                         is_popular: true,
                         is_new: true,
                         description: 'Oli sintetis performa tinggi untuk perlindungan ekstra mesin turbo.',
-                        image_url: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=600&fit=crop'
+                        image_url: '/images/products/shell-helix-ultra-1.webp'
+                    }
+                },
+                {
+                    title: 'Upload & Optimasi Gambar (Admin)',
+                    desc: 'Unggah file gambar (JPG/PNG/WebP) dan konversi otomatis ke WebP lokal.',
+                    method: 'POST',
+                    path: '/api/admin/upload-image',
+                    auth: true,
+                    body: {
+                        folder: 'products'
                     }
                 },
                 {

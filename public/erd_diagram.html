@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>ERD Diagram Only</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .mermaid {
+            width: 100%;
+            max-width: 1500px;
+        }
+        svg {
+            font-size: 14px !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="mermaid">
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'primaryColor': '#ffffff',
+    'primaryTextColor': '#000000',
+    'primaryBorderColor': '#000000',
+    'lineColor': '#000000',
+    'secondaryColor': '#ffffff',
+    'tertiaryColor': '#ffffff',
+    'background': '#ffffff',
+    'mainBkg': '#ffffff',
+    'nodeBorder': '#000000',
+    'clusterBkg': '#ffffff',
+    'titleColor': '#000000',
+    'attributeBackgroundColorOdd': '#ffffff',
+    'attributeBackgroundColorEven': '#f8fafc',
+    'fontSize': '15px'
+  }
+}}%%
+erDiagram
+    USERS ||--o{ ADDRESSES : "memiliki (1:N)"
+    USERS ||--o{ ORDERS : "melakukan (1:N)"
+    USERS ||--o{ SERVICE_BOOKINGS : "memesan (1:N)"
+    USERS ||--o{ WISHLISTS : "menyimpan (1:N)"
+    USERS ||--o{ NOTIFICATIONS : "menerima (1:N)"
+    USERS ||--o{ REVIEWS : "menulis (1:N)"
+
+    ORDERS ||--|{ ORDER_ITEMS : "terdiri dari (1:N)"
+    PRODUCTS ||--o{ ORDER_ITEMS : "dipesan dalam (1:N)"
+    PRODUCTS ||--o{ WISHLISTS : "disukai dalam (1:N)"
+    PRODUCTS ||--o{ REVIEWS : "diulas dalam (1:N)"
+
+    SERVICES ||--o{ SERVICE_BOOKINGS : "dijadwalkan dalam (1:N)"
+
+    USERS {
+        bigint id PK
+        string name
+        string email UK
+        string phone
+        string password
+        string avatar_url
+        int loyalty_points
+        string member_level
+        boolean is_admin
+    }
+
+    ADDRESSES {
+        bigint id PK
+        bigint user_id FK
+        string label
+        string recipient_name
+        string phone
+        text address
+        string city
+        string province
+        string postal_code
+        boolean is_default
+    }
+
+    PRODUCTS {
+        bigint id PK
+        string name
+        string slug UK
+        text description
+        decimal price
+        decimal original_price
+        string category
+        string image_url
+        int stock
+        string brand
+        string sku UK
+        boolean is_popular
+    }
+
+    SERVICES {
+        bigint id PK
+        string name
+        string slug UK
+        text description
+        decimal price
+        decimal original_price
+        string category
+        string image_url
+        int duration_minutes
+        boolean is_available
+        boolean is_popular
+    }
+
+    ORDERS {
+        bigint id PK
+        string order_number UK
+        bigint user_id FK
+        decimal subtotal
+        decimal shipping_cost
+        decimal discount
+        decimal total
+        string status
+        string payment_method
+        string shipping_method
+        text shipping_address
+        string promo_code
+    }
+
+    ORDER_ITEMS {
+        bigint id PK
+        bigint order_id FK
+        bigint product_id FK
+        string product_name
+        decimal price
+        int quantity
+        decimal subtotal
+    }
+
+    SERVICE_BOOKINGS {
+        bigint id PK
+        string booking_number UK
+        bigint user_id FK
+        bigint service_id FK
+        date booking_date
+        string time_slot
+        string vehicle_info
+        string status
+        decimal total_price
+    }
+
+    REVIEWS {
+        bigint id PK
+        bigint product_id FK
+        bigint user_id FK
+        string user_name
+        decimal rating
+        text comment
+    }
+
+    WISHLISTS {
+        bigint id PK
+        bigint user_id FK
+        bigint product_id FK
+    }
+
+    NOTIFICATIONS {
+        bigint id PK
+        bigint user_id FK
+        string title
+        text message
+        string type
+        boolean is_read
+    }
+
+    PROMO_CODES {
+        bigint id PK
+        string code UK
+        string type
+        decimal value
+        decimal min_spend
+        boolean is_active
+    }
+
+    BANNERS {
+        bigint id PK
+        string title
+        string subtitle
+        string image_url
+        string color
+        boolean is_active
+    }
+</div>
+
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        themeVariables: {
+            primaryColor: '#ffffff',
+            primaryTextColor: '#000000',
+            primaryBorderColor: '#000000',
+            lineColor: '#000000',
+            secondaryColor: '#ffffff',
+            tertiaryColor: '#ffffff',
+            background: '#ffffff',
+            mainBkg: '#ffffff',
+            nodeBorder: '#000000',
+            clusterBkg: '#ffffff',
+            titleColor: '#000000',
+            attributeBackgroundColorOdd: '#ffffff',
+            attributeBackgroundColorEven: '#f8fafc',
+            fontSize: '15px'
+        }
+    });
+</script>
+
+</body>
+</html>

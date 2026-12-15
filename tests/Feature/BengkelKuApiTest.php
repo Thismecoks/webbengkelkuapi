@@ -140,4 +140,34 @@ class BengkelKuApiTest extends TestCase
                 ],
             ]);
     }
+
+    public function test_authenticated_user_can_logout_and_revoke_token(): void
+    {
+        $loginResponse = $this->postJson('/api/auth/login', [
+            'email' => 'admin@bengkelku.com',
+            'password' => 'admin123',
+        ]);
+
+        $token = $loginResponse->json('data.token');
+        $this->assertNotEmpty($token);
+
+        $logoutResponse = $this->withHeader('Authorization', 'Bearer '.$token)
+            ->postJson('/api/auth/logout');
+
+        $logoutResponse->assertStatus(200)
+            ->assertJsonPath('status', 'success');
+
+        $this->assertDatabaseCount('personal_access_tokens', 0);
+    }
+
+    public function test_home_page_includes_logout_controls(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200)
+            ->assertSee('handleLogout()', false)
+            ->assertSee('nav-logout-btn', false)
+            ->assertSee('portal-logout-btn', false)
+            ->assertSee('admin-logout-btn', false);
+    }
 }

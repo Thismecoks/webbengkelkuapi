@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BannerController;
 use App\Http\Controllers\Api\BookingController;
+use App\Http\Controllers\Api\ImageController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\ProductController;
@@ -44,6 +45,7 @@ Route::prefix('services')->group(function () {
     Route::get('/', [ServiceController::class, 'index']);
     Route::get('/categories', [ServiceController::class, 'categories']);
     Route::get('/popular', [ServiceController::class, 'popular']);
+    Route::get('/availability', [ServiceController::class, 'availability']);
     Route::get('/{id}', [ServiceController::class, 'show']);
 });
 
@@ -94,6 +96,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Bookings Management
     Route::get('/bookings', [BookingController::class, 'index']);
+    Route::patch('/bookings/{booking}/cancel', [BookingController::class, 'cancel']);
     Route::patch('/bookings/{booking}/status', [BookingController::class, 'updateStatus']);
 
     // Reviews
@@ -115,5 +118,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/services', [ServiceController::class, 'store']);
         Route::put('/services/{service}', [ServiceController::class, 'update']);
         Route::delete('/services/{service}', [ServiceController::class, 'destroy']);
+
+        // Image Upload (Admin)
+        Route::post('/upload-image', [ImageController::class, 'upload']);
     });
 });

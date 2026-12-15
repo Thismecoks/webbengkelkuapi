@@ -4,12 +4,15 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\ImageOptimizationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
+    public function __construct(public ImageOptimizationService $imageService) {}
+
     public function register(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -24,6 +27,7 @@ class AuthController extends Controller
             'email' => strtolower(trim($validated['email'])),
             'phone' => $validated['phone'],
             'password' => Hash::make($validated['password']),
+            'avatar_url' => $this->imageService->defaultAvatarImage(),
             'loyalty_points' => 100, // Welcome bonus matching Flutter
             'member_level' => 'Bronze',
             'is_admin' => false,
@@ -92,8 +96,13 @@ class AuthController extends Controller
         $validated = $request->validate([
             'name' => ['sometimes', 'string', 'max:255'],
             'phone' => ['sometimes', 'string', 'max:25'],
-            'avatar_url' => ['nullable', 'string', 'url'],
+            'avatar_url' => ['nullable', 'string', 'max:2048', $this->imageService->validationRule()],
         ]);
+
+        if (array_key_exists('avatar_url', $validated)) {
+            $validated['avatar_url'] = $this->imageService->resolveOrKeepUrl($validated['avatar_url'], 300)
+                ?? $this->imageService->defaultAvatarImage();
+        }
 
         $user->update($validated);
 

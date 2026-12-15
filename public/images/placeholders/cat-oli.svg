@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14171f"/>
+      <stop offset="100%" stop-color="#1b202c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#ff6b00" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ff6b00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="252" r="210" fill="url(#glow)"/>
+  <rect x="36" y="36" width="528" height="528" rx="32" fill="none" stroke="#242a38" stroke-width="2"/>
+  <g transform="translate(228,176)" fill="none" stroke="#ff6b00" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 24h40v24l24 24v60a16 16 0 0 1-16 16H44a16 16 0 0 1-16-16V72l24-24V24z"/><path d="M92 48h28l16 16"/><circle cx="72" cy="100" r="16"/>
+  </g>
+  <text x="300" y="420" text-anchor="middle" fill="#f3f4f6" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700">Oli &amp; Pelumas</text>
+  <text x="300" y="458" text-anchor="middle" fill="#9ca3af" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500">Pelumas Mesin Berkualitas</text>
+  <text x="300" y="518" text-anchor="middle" fill="#ff6b00" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="3">BENGKELKU</text>
+</svg>

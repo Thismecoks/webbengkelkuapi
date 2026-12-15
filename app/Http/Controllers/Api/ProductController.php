@@ -4,12 +4,15 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Services\ImageOptimizationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
+    public function __construct(public ImageOptimizationService $imageService) {}
+
     public function index(Request $request): JsonResponse
     {
         $query = Product::query();
@@ -174,8 +177,12 @@ class ProductController extends Controller
             'price' => ['required', 'numeric', 'min:0'],
             'original_price' => ['nullable', 'numeric', 'min:0'],
             'category' => ['required', 'string'],
-            'image_url' => ['nullable', 'string', 'url'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp,gif,bmp', 'max:10240'],
+            'image_url' => ['nullable', 'string', 'max:2048', $this->imageService->validationRule()],
             'images' => ['nullable', 'array'],
+            'images.*' => ['nullable', 'string', 'max:2048', $this->imageService->validationRule()],
+            'gallery' => ['nullable', 'array'],
+            'gallery.*' => ['image', 'mimes:jpeg,jpg,png,webp,gif,bmp', 'max:10240'],
             'stock' => ['required', 'integer', 'min:0'],
             'brand' => ['nullable', 'string', 'max:100'],
             'sku' => ['nullable', 'string', 'max:100', 'unique:products,sku'],
@@ -185,13 +192,33 @@ class ProductController extends Controller
             'compatible_vehicles' => ['nullable', 'array'],
         ]);
 
+        unset($validated['image'], $validated['gallery']);
         $validated['slug'] = Str::slug($validated['name']).'-'.Str::random(5);
-        if (empty($validated['image_url'])) {
-            $validated['image_url'] = 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?w=600&h=600&fit=crop';
+
+        if ($request->hasFile('image')) {
+            $validated['image_url'] = $this->imageService->storeUploadedImage($request->file('image'), 'products', 800);
+        } elseif (! empty($validated['image_url'])) {
+            $validated['image_url'] = $this->imageService->resolveOrKeepUrl($validated['image_url'], 800);
+        } else {
+            $validated['image_url'] = $this->imageService->defaultProductImage($validated['category']);
         }
-        if (empty($validated['images'])) {
-            $validated['images'] = [$validated['image_url']];
+
+        $galleryUrls = [];
+        if ($request->hasFile('gallery')) {
+            foreach ($request->file('gallery') as $galleryFile) {
+                $galleryUrls[] = $this->imageService->storeUploadedImage($galleryFile, 'products', 800);
+            }
         }
+        if (! empty($validated['images']) && is_array($validated['images'])) {
+            foreach ($validated['images'] as $img) {
+                $resolved = $this->imageService->resolveOrKeepUrl(is_string($img) ? $img : null, 800);
+                if ($resolved !== null) {
+                    $galleryUrls[] = $resolved;
+                }
+            }
+        }
+
+        $validated['images'] = ! empty($galleryUrls) ? array_values(array_unique($galleryUrls)) : [$validated['image_url']];
 
         $product = Product::create($validated);
 
@@ -210,8 +237,10 @@ class ProductController extends Controller
             'price' => ['sometimes', 'numeric', 'min:0'],
             'original_price' => ['nullable', 'numeric', 'min:0'],
             'category' => ['sometimes', 'string'],
-            'image_url' => ['nullable', 'string'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp,gif,bmp', 'max:10240'],
+            'image_url' => ['nullable', 'string', 'max:2048', $this->imageService->validationRule()],
             'images' => ['nullable', 'array'],
+            'images.*' => ['nullable', 'string', 'max:2048', $this->imageService->validationRule()],
             'stock' => ['sometimes', 'integer', 'min:0'],
             'brand' => ['nullable', 'string', 'max:100'],
             'sku' => ['nullable', 'string', 'max:100', 'unique:products,sku,'.$product->id],
@@ -220,6 +249,27 @@ class ProductController extends Controller
             'specifications' => ['nullable', 'array'],
             'compatible_vehicles' => ['nullable', 'array'],
         ]);
+
+        unset($validated['image']);
+
+        if ($request->hasFile('image')) {
+            $validated['image_url'] = $this->imageService->storeUploadedImage($request->file('image'), 'products', 800);
+        } elseif (array_key_exists('image_url', $validated)) {
+            $category = $validated['category'] ?? $product->category;
+            $validated['image_url'] = $this->imageService->resolveOrKeepUrl($validated['image_url'], 800)
+                ?? $this->imageService->defaultProductImage($category);
+        }
+
+        if (isset($validated['images']) && is_array($validated['images'])) {
+            $resolved = [];
+            foreach ($validated['images'] as $img) {
+                $url = $this->imageService->resolveOrKeepUrl(is_string($img) ? $img : null, 800);
+                if ($url !== null) {
+                    $resolved[] = $url;
+                }
+            }
+            $validated['images'] = $resolved;
+        }
 
         $product->update($validated);
 

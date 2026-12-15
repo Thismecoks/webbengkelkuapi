@@ -4,18 +4,35 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Service;
+use App\Services\BookingScheduleService;
+use App\Services\ImageOptimizationService;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class ServiceController extends Controller
 {
+    public function __construct(
+        public ImageOptimizationService $imageService,
+        public BookingScheduleService $scheduleService,
+    ) {}
+
     public function index(Request $request): JsonResponse
     {
         $query = Service::query();
 
         if ($request->filled('category') && $request->input('category') !== 'Semua') {
             $query->where('category', $request->input('category'));
+        }
+
+        if ($request->filled('search')) {
+            $search = strtolower((string) $request->input('search'));
+            $query->where(function ($q) use ($search) {
+                $q->whereRaw('LOWER(name) LIKE ?', ["%{$search}%"])
+                    ->orWhereRaw('LOWER(description) LIKE ?', ["%{$search}%"])
+                    ->orWhereRaw('LOWER(category) LIKE ?', ["%{$search}%"]);
+            });
         }
 
         if ($request->boolean('popular_only')) {
@@ -27,11 +44,34 @@ class ServiceController extends Controller
         }
 
         $services = $query->orderBy('is_popular', 'desc')->get();
+        $today = Carbon::today(BookingScheduleService::TIMEZONE)->toDateString();
 
         return response()->json([
             'status' => 'success',
             'data' => $services,
             'total' => $services->count(),
+            'workshop_status' => $this->scheduleService->getCurrentWorkshopStatus(),
+            'today_availability' => $this->scheduleService->getDailyAvailability($today)['summary'],
+        ]);
+    }
+
+    /**
+     * Get real-time workshop time slot availability for a date and optional service.
+     */
+    public function availability(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'date' => ['nullable', 'date'],
+            'service_id' => ['nullable', 'exists:services,id'],
+        ]);
+
+        $date = $validated['date'] ?? Carbon::today(BookingScheduleService::TIMEZONE)->toDateString();
+        $service = isset($validated['service_id']) ? Service::find($validated['service_id']) : null;
+        $userId = ($request->user('sanctum') ?? $request->user())?->id;
+
+        return response()->json([
+            'status' => 'success',
+            'data' => $this->scheduleService->getDailyAvailability($date, $service, $userId),
         ]);
     }
 
@@ -105,16 +145,23 @@ class ServiceController extends Controller
             'price' => ['required', 'numeric', 'min:0'],
             'original_price' => ['nullable', 'numeric', 'min:0'],
             'category' => ['required', 'string'],
-            'image_url' => ['nullable', 'string', 'url'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp,gif,bmp', 'max:10240'],
+            'image_url' => ['nullable', 'string', 'max:2048', $this->imageService->validationRule()],
             'duration_minutes' => ['required', 'integer', 'min:1'],
             'includes' => ['nullable', 'array'],
             'is_available' => ['boolean'],
             'is_popular' => ['boolean'],
         ]);
 
+        unset($validated['image']);
         $validated['slug'] = Str::slug($validated['name']).'-'.Str::random(5);
-        if (empty($validated['image_url'])) {
-            $validated['image_url'] = 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=800&h=400&fit=crop';
+
+        if ($request->hasFile('image')) {
+            $validated['image_url'] = $this->imageService->storeUploadedImage($request->file('image'), 'services', 800);
+        } elseif (! empty($validated['image_url'])) {
+            $validated['image_url'] = $this->imageService->resolveOrKeepUrl($validated['image_url'], 800);
+        } else {
+            $validated['image_url'] = $this->imageService->defaultServiceImage($validated['category']);
         }
 
         $service = Service::create($validated);
@@ -134,12 +181,23 @@ class ServiceController extends Controller
             'price' => ['sometimes', 'numeric', 'min:0'],
             'original_price' => ['nullable', 'numeric', 'min:0'],
             'category' => ['sometimes', 'string'],
-            'image_url' => ['nullable', 'string', 'url'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp,gif,bmp', 'max:10240'],
+            'image_url' => ['nullable', 'string', 'max:2048', $this->imageService->validationRule()],
             'duration_minutes' => ['sometimes', 'integer', 'min:1'],
             'includes' => ['nullable', 'array'],
             'is_available' => ['boolean'],
             'is_popular' => ['boolean'],
         ]);
+
+        unset($validated['image']);
+
+        if ($request->hasFile('image')) {
+            $validated['image_url'] = $this->imageService->storeUploadedImage($request->file('image'), 'services', 800);
+        } elseif (array_key_exists('image_url', $validated)) {
+            $category = $validated['category'] ?? $service->category;
+            $validated['image_url'] = $this->imageService->resolveOrKeepUrl($validated['image_url'], 800)
+                ?? $this->imageService->defaultServiceImage($category);
+        }
 
         $service->update($validated);
 

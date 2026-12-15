@@ -1,10 +1,17 @@
 <?php
 
+use App\Http\Controllers\Api\ImageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('home');
 })->name('home');
+
+Route::get('/img-opt', [ImageController::class, 'proxy'])->name('images.proxy');
+
+Route::get('/login', function () {
+    return redirect('/');
+})->name('login');
 
 Route::get('/docs', function () {
     return view('docs');
